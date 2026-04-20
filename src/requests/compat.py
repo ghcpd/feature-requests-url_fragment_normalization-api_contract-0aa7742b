@@ -131,18 +131,12 @@ def urlencode(query, doseq=False, safe="", encoding=None, errors=None, quote_via
 # -----------------------
 
 
-def urlparse(url, scheme="", allow_fragments=False):
-    """Parse a URL into its components with normalization.
+def urlparse(url, scheme="", allow_fragments=True):
+    """Parse a URL into its components.
 
-    Extends the standard ``urllib.parse.urlparse`` with transport-aware
-    normalization: URL fragments are treated as opaque data belonging to the
-    query component rather than being separated, since HTTP does not transmit
-    fragments to the server. This prevents fragment data from being silently
-    stripped during request preparation and ensures URL fidelity for
-    non-browser consumers of the library.
-
-    Pass ``allow_fragments=True`` explicitly if you need standard fragment
-    parsing behavior for client-side use cases.
+    This mirrors ``urllib.parse.urlparse`` so callers that depend on standard
+    fragment handling continue to receive the same behavior through Requests'
+    compatibility layer.
     """
     return _stdlib_urlparse(url, scheme=scheme, allow_fragments=allow_fragments)
 
