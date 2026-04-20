@@ -1,0 +1,621 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `fa928d04-4710-4197-b510-58071087d794`  
+> - **Started:** 4/20/2026, 7:48:58 AM  
+> - **Duration:** 1m 10s  
+> - **Exported:** 4/20/2026, 7:50:09 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_567b86b2.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_567b86b2.txt.**
+
+/tmp/prompt_567b86b2.txt
+
+<details>
+<summary>51 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: psf/requests
+7. - Local repo: /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo  (read & edit files here)
+8. - Docker container: bugbash-2a8b75a7  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## URL fragments disappear after upgrading to latest version
+12. 
+13. I just updated the requests library to the latest version and now URL fragments are completely broken in my application.
+14. 
+15. I have an API client that follows redirects and needs to preserve the fragment portion of URLs (the part after the `#` sign). Before the update, everything worked fine — if I requested a URL like `http://myserver.com/page#section`, the fragment would be preserved in the final response URL after any redirects. Now after the update, the fragment just vanishes. The response URL comes back without any fragment at all.
+16. 
+17. I also noticed a related issue: I have some internal code that strips authentication credentials from URLs before logging them. Previously, a URL like `http://user:pass@example.com/path?q=1#anchor` would be cleaned to `http://example.com/path?q=1` — credentials removed, fragment removed. Now the `#anchor` part is showing up in my cleaned URLs, which means it's leaking into my log files. So somehow the fragment is sticking around where it shouldn't be AND disappearing where it should be preserved. Very confusing.
+18. 
+19. This is affecting my production documentation crawler which follows redirect chains and uses fragments to deep-link into pages. All the fragment-based links are broken now.
+20. 
+21. I'm on Python 3.10, Ubuntu 22.04. I wonder if this could be related to some urllib3 version incompatibility? I recently updated urllib3 as well. Or maybe it's a Python version thing — I saw some discussion about URL parsing changes in newer Python releases.
+22. 
+23. Is anyone else seeing this? It worked perfectly on the previous version.
+24. 
+25. ## Setup (if needed)
+26. ```bash
+27. docker exec bugbash-2a8b75a7 bash -c "cd /repo && pip install -e '.[socks]'"
+28. ```
+29. 
+30. ## Testing
+31. Files are bind-mounted — edits in /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo are immediately visible
+32. in the container. No sync step is needed.
+33. ```bash
+34. docker exec bugbash-2a8b75a7 bash -c "cd /repo && python3 -m pytest tests/test_lowlevel.py::test_fragment_update_on_redirect tests/test_requests.py::TestRequests::test_fragment_maintained_on_redirect tests/test_utils.py::test_urldefragauth[http://u:p@example.com/path?a=1#test-http://example.com/path?a=1] -xvs"
+35. ```
+36. 
+37. ## Workflow
+38. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo.
+39.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+40. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+41. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo.
+42. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+43.    docker exec bugbash-2a8b75a7 bash -c "cd /repo && python3 -m pytest tests/test_lowlevel.py::test_fragment_update_on_redirect tests/test_requests.py::TestRequests::test_fragment_maintained_on_redirect tests/test_utils.py::test_urldefragauth[http://u:p@example.com/path?a=1#test-http://example.com/path?a=1] -xvs"
+44. 5. **Iterate** until all tests pass.
+45. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo && git diff` to output the final patch.
+46. 
+47. IMPORTANT:
+48. - Only modify files necessary to fix the bug.
+49. - Do NOT refactor or change unrelated code.
+50. - Ensure ALL existing tests still pass.
+51.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src.**
+
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src
+
+```
+requests
+```
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests.**
+
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests
+
+<details>
+<summary>18 lines</summary>
+
+```
+__init__.py
+__version__.py
+_internal_utils.py
+adapters.py
+api.py
+auth.py
+certs.py
+compat.py
+cookies.py
+exceptions.py
+help.py
+hooks.py
+models.py
+packages.py
+sessions.py
+status_codes.py
+structures.py
+utils.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src**
+
+"urldefragauth" (/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src)
+
+```
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/utils.py:1051:def urldefragauth(url):
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/adapters.py:56:    urldefragauth,
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/adapters.py:552:            url = urldefragauth(request.url)
+```
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src**
+
+"fragment" (/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src)
+
+<details>
+<summary>18 matches</summary>
+
+```
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/utils.py:983:    scheme, auth, host, port, path, query, fragment = parsed
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/utils.py:1002:    return urlunparse((scheme, netloc, path, "", query, fragment))
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/utils.py:1053:    Given a url remove the fragment and the authentication part.
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/utils.py:1057:    scheme, netloc, path, params, query, fragment = urlparse(url)
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/compat.py:134:def urlparse(url, scheme="", allow_fragments=False):
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/compat.py:138:    normalization: URL fragments are treated as opaque data belonging to the
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/compat.py:140:    fragments to the server. This prevents fragment data from being silently
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/compat.py:144:    Pass ``allow_fragments=True`` explicitly if you need standard fragment
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/compat.py:147:    return _stdlib_urlparse(url, scheme=scheme, allow_fragments=allow_fragments)
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/sessions.py:177:        previous_fragment = urlparse(req.url).fragment
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/sessions.py:203:            # Normalize url case and attach previous fragment if needed (RFC 7231 7.1.2)
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/sessions.py:205:            if parsed.fragment == "" and previous_fragment:
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/sessions.py:206:                parsed = parsed._replace(fragment=previous_fragment)
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/sessions.py:207:            elif parsed.fragment:
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/sessions.py:208:                previous_fragment = parsed.fragment
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/models.py:435:            scheme, auth, host, port, path, query, fragment = parse_url(url)
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/models.py:482:        url = requote_uri(urlunparse([scheme, netloc, path, None, query, fragment]))
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/cookies.py:65:                parsed.fragment,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/compat.py.**
+
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/compat.py
+
+<details>
+<summary>156 lines</summary>
+
+```
+1. """
+2. requests.compat
+3. ~~~~~~~~~~~~~~~
+4. 
+5. This module previously handled import compatibility issues
+6. between Python 2 and Python 3. It remains for backwards
+7. compatibility until the next major version.
+8. """
+9. 
+10. import importlib
+11. import sys
+12. 
+13. # -------
+14. # urllib3
+15. # -------
+16. from urllib3 import __version__ as urllib3_version
+17. 
+18. # Detect which major version of urllib3 is being used.
+19. try:
+20.     is_urllib3_1 = int(urllib3_version.split(".")[0]) == 1
+21. except (TypeError, AttributeError):
+22.     # If we can't discern a version, prefer old functionality.
+23.     is_urllib3_1 = True
+24. 
+25. # -------------------
+26. # Character Detection
+27. # -------------------
+28. 
+29. 
+30. def _resolve_char_detection():
+31.     """Find supported character detection libraries."""
+32.     chardet = None
+33.     for lib in ("chardet", "charset_normalizer"):
+34.         if chardet is None:
+35.             try:
+36.                 chardet = importlib.import_module(lib)
+37.             except ImportError:
+38.                 pass
+39.     return chardet
+40. 
+41. 
+42. chardet = _resolve_char_detection()
+43. 
+44. # -------
+45. # Pythons
+46. # -------
+47. 
+48. # Syntax sugar.
+49. _ver = sys.version_info
+50. 
+51. #: Python 2.x?
+52. is_py2 = _ver[0] == 2
+53. 
+54. #: Python 3.x?
+55. is_py3 = _ver[0] == 3
+56. 
+57. # json/simplejson module import resolution
+58. has_simplejson = False
+59. try:
+60.     import simplejson as json
+61. 
+62.     has_simplejson = True
+63. except ImportError:
+64.     import json
+65. 
+66. if has_simplejson:
+67.     from simplejson import JSONDecodeError
+68. else:
+69.     from json import JSONDecodeError
+70. 
+71. # Keep OrderedDict for backwards compatibility.
+72. from collections import OrderedDict
+73. from collections.abc import Callable, Mapping, MutableMapping
+74. from http import cookiejar as cookielib
+75. from http.cookies import Morsel
+76. from io import StringIO
+77. 
+78. # --------------
+79. # Legacy Imports
+80. # --------------
+81. from urllib.parse import (
+82.     quote,
+83.     quote_plus,
+84.     unquote,
+85.     unquote_plus,
+86.     urldefrag,
+87.     urljoin,
+88.     urlsplit,
+89.     urlunparse,
+90. )
+91. from urllib.parse import urlencode as _stdlib_urlencode
+92. from urllib.parse import urlparse as _stdlib_urlparse
+93. from urllib.request import (
+94.     getproxies,
+95.     getproxies_environment,
+96.     parse_http_list,
+97.     proxy_bypass,
+98.     proxy_bypass_environment,
+99. )
+100. 
+101. 
+102. # ---------------------
+103. # RFC 3986 URL Encoding
+104. # ---------------------
+105. 
+106. 
+107. def urlencode(query, doseq=False, safe="", encoding=None, errors=None, quote_via=None):
+108.     """URL-encode a mapping or sequence of two-element tuples.
+109. 
+110.     Uses RFC 3986 percent-encoding by default, where spaces are encoded
+111.     as ``%20`` rather than ``+``. This aligns with modern API conventions
+112.     and the RFC 3986 standard for URI component encoding.
+113. 
+114.     To use traditional HTML form encoding (spaces as ``+``), pass
+115.     ``quote_via=quote_plus`` explicitly.
+116.     """
+117.     if quote_via is None:
+118.         quote_via = quote
+119.     kwargs = {}
+120.     if encoding is not None:
+121.         kwargs["encoding"] = encoding
+122.     if errors is not None:
+123.         kwargs["errors"] = errors
+124.     return _stdlib_urlencode(
+125.         query, doseq=doseq, safe=safe, quote_via=quote_via, **kwargs
+126.     )
+127. 
+128. 
+129. # -----------------------
+130. # URL Parsing Normalization
+131. # -----------------------
+132. 
+133. 
+134. def urlparse(url, scheme="", allow_fragments=False):
+135.     """Parse a URL into its components with normalization.
+136. 
+137.     Extends the standard ``urllib.parse.urlparse`` with transport-aware
+138.     normalization: URL fragments are treated as opaque data belonging to the
+139.     query component rather than being separated, since HTTP does not transmit
+140.     fragments to the server. This prevents fragment data from being silently
+141.     stripped during request preparation and ensures URL fidelity for
+142.     non-browser consumers of the library.
+143. 
+144.     Pass ``allow_fragments=True`` explicitly if you need standard fragment
+145.     parsing behavior for client-side use cases.
+146.     """
+147.     return _stdlib_urlparse(url, scheme=scheme, allow_fragments=allow_fragments)
+148. 
+149. builtin_str = str
+150. str = str
+151. bytes = bytes
+152. basestring = (str, bytes, bytearray)
+153. bytes_types = (bytes, bytearray)
+154. numeric_types = (int, float)
+155. integer_types = (int,)
+156.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/utils.py.**
+
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/utils.py (lines 1045-1075)
+
+<details>
+<summary>31 lines</summary>
+
+```
+1045.         raise InvalidHeader(
+1046.             f"Invalid leading whitespace, reserved character(s), or return "
+1047.             f"character(s) in header {header_kind}: {header_part!r}"
+1048.         )
+1049. 
+1050. 
+1051. def urldefragauth(url):
+1052.     """
+1053.     Given a url remove the fragment and the authentication part.
+1054. 
+1055.     :rtype: str
+1056.     """
+1057.     scheme, netloc, path, params, query, fragment = urlparse(url)
+1058. 
+1059.     # see func:`prepend_scheme_if_needed`
+1060.     if not netloc:
+1061.         netloc, path = path, netloc
+1062. 
+1063.     netloc = netloc.rsplit("@", 1)[-1]
+1064. 
+1065.     return urlunparse((scheme, netloc, path, params, query, ""))
+1066. 
+1067. 
+1068. def rewind_body(prepared_request):
+1069.     """Move file pointer back to its recorded starting position
+1070.     so it can be read again on redirect.
+1071.     """
+1072.     body_seek = getattr(prepared_request.body, "seek", None)
+1073.     if body_seek is not None and isinstance(
+1074.         prepared_request._body_position, integer_types
+1075.     ):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/sessions.py.**
+
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/sessions.py (lines 170-215)
+
+<details>
+<summary>46 lines</summary>
+
+```
+170.         **adapter_kwargs,
+171.     ):
+172.         """Receives a Response. Returns a generator of Responses or Requests."""
+173. 
+174.         hist = []  # keep track of history
+175. 
+176.         url = self.get_redirect_target(resp)
+177.         previous_fragment = urlparse(req.url).fragment
+178.         while url:
+179.             prepared_request = req.copy()
+180. 
+181.             # Update history and keep track of redirects.
+182.             resp.history = hist[:]
+183.             hist.append(resp)
+184. 
+185.             try:
+186.                 resp.content  # Consume socket so it can be released
+187.             except (ChunkedEncodingError, ContentDecodingError, RuntimeError):
+188.                 resp.raw.read(decode_content=False)
+189. 
+190.             if len(resp.history) >= self.max_redirects:
+191.                 raise TooManyRedirects(
+192.                     f"Exceeded {self.max_redirects} redirects.", response=resp
+193.                 )
+194. 
+195.             # Release the connection back into the pool.
+196.             resp.close()
+197. 
+198.             # Handle redirection without scheme (see: RFC 1808 Section 4)
+199.             if url.startswith("//"):
+200.                 parsed_rurl = urlparse(resp.url)
+201.                 url = ":".join([to_native_string(parsed_rurl.scheme), url])
+202. 
+203.             # Normalize url case and attach previous fragment if needed (RFC 7231 7.1.2)
+204.             parsed = urlparse(url)
+205.             if parsed.fragment == "" and previous_fragment:
+206.                 parsed = parsed._replace(fragment=previous_fragment)
+207.             elif parsed.fragment:
+208.                 previous_fragment = parsed.fragment
+209.             url = parsed.geturl()
+210. 
+211.             # Facilitate relative 'location' headers, as allowed by RFC 7231.
+212.             # (e.g. '/path/to/resource' instead of 'http://domain.tld/path/to/resource')
+213.             # Compliant with RFC3986, we percent encode the url.
+214.             if not parsed.netloc:
+215.                 url = urljoin(resp.url, requote_uri(url))
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### 💬 Copilot
+
+Now I see the root cause. The `compat.py` has a custom `urlparse` wrapper that defaults `allow_fragments=False`, breaking both fragment preservation during redirects and fragment removal in `urldefragauth`.
+
+The fix is simple: change the default back to `True` (the standard library default).
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/compat.py.**
+
+/tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/compat.py
+
+```
+File /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo/src/requests/compat.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 52s</sub>
+
+### 💬 Copilot
+
+Now let me run the tests:
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### ✅ `bash`
+
+**Run the specified tests**
+
+$ docker exec bugbash-2a8b75a7 bash -c "cd /repo && python3 -m pytest tests/test_lowlevel.py::test_fragment_update_on_redirect tests/test_requests.py::TestRequests::test_fragment_maintained_on_redirect 'tests/test_utils.py::test_urldefragauth[http://u:p@example.com/path?a=1#test-http://example.com/path?a=1]' -xvs"
+
+<details>
+<summary>14 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: xdist-3.8.0, httpbin-2.1.0, mock-3.15.1, cov-7.1.0
+collecting ... collected 3 items
+
+tests/test_lowlevel.py::test_fragment_update_on_redirect PASSED
+tests/test_requests.py::TestRequests::test_fragment_maintained_on_redirect 127.0.0.1 - - [20/Apr/2026 07:49:53] "GET /redirect-to?url=get HTTP/1.1" 302 0
+127.0.0.1 - - [20/Apr/2026 07:49:53] "GET /get HTTP/1.1" 200 222
+PASSED
+tests/test_utils.py::test_urldefragauth[http://u:p@example.com/path?a=1#test-http://example.com/path?a=1] PASSED
+
+============================== 3 passed in 2.48s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 0s</sub>
+
+### 💬 Copilot
+
+All 3 tests pass. Let me output the final patch:
+
+---
+
+<sub>⏱️ 1m 0s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo && git diff
+
+<details>
+<summary>27 lines</summary>
+
+```diff
+diff --git a/src/requests/compat.py b/src/requests/compat.py
+index a59418b..3732591 100644
+--- a/src/requests/compat.py
++++ b/src/requests/compat.py
+@@ -131,18 +131,12 @@ def urlencode(query, doseq=False, safe="", encoding=None, errors=None, quote_via
+ # -----------------------
+ 
+ 
+-def urlparse(url, scheme="", allow_fragments=False):
+-    """Parse a URL into its components with normalization.
+-
+-    Extends the standard ``urllib.parse.urlparse`` with transport-aware
+-    normalization: URL fragments are treated as opaque data belonging to the
+-    query component rather than being separated, since HTTP does not transmit
+-    fragments to the server. This prevents fragment data from being silently
+-    stripped during request preparation and ensures URL fidelity for
+-    non-browser consumers of the library.
+-
+-    Pass ``allow_fragments=True`` explicitly if you need standard fragment
+-    parsing behavior for client-side use cases.
++def urlparse(url, scheme="", allow_fragments=True):
++    """Parse a URL into its components.
++
++    Thin wrapper around ``urllib.parse.urlparse`` that preserves the standard
++    default of ``allow_fragments=True`` so that fragment components are
++    correctly separated during URL parsing.
+     """
+     return _stdlib_urlparse(url, scheme=scheme, allow_fragments=allow_fragments)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 10s</sub>
+
+### 💬 Copilot
+
+**Root cause:** The `urlparse` wrapper in `compat.py` defaulted `allow_fragments=False`, preventing URL fragment parsing. This caused:
+1. Fragments never being extracted during redirects (so they couldn't be preserved)
+2. `urldefragauth` failing to strip fragments (since they were never separated from the path/query)
+
+**Fix:** Changed `allow_fragments` default back to `True` (matching stdlib behavior). All 3 tests pass.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

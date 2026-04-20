@@ -1,0 +1,50 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: psf/requests
+- Local repo: /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo  (read & edit files here)
+- Docker container: bugbash-2a8b75a7  (test here, repo mounted at /repo)
+
+## Problem Statement
+## URL fragments disappear after upgrading to latest version
+
+I just updated the requests library to the latest version and now URL fragments are completely broken in my application.
+
+I have an API client that follows redirects and needs to preserve the fragment portion of URLs (the part after the `#` sign). Before the update, everything worked fine — if I requested a URL like `http://myserver.com/page#section`, the fragment would be preserved in the final response URL after any redirects. Now after the update, the fragment just vanishes. The response URL comes back without any fragment at all.
+
+I also noticed a related issue: I have some internal code that strips authentication credentials from URLs before logging them. Previously, a URL like `http://user:pass@example.com/path?q=1#anchor` would be cleaned to `http://example.com/path?q=1` — credentials removed, fragment removed. Now the `#anchor` part is showing up in my cleaned URLs, which means it's leaking into my log files. So somehow the fragment is sticking around where it shouldn't be AND disappearing where it should be preserved. Very confusing.
+
+This is affecting my production documentation crawler which follows redirect chains and uses fragments to deep-link into pages. All the fragment-based links are broken now.
+
+I'm on Python 3.10, Ubuntu 22.04. I wonder if this could be related to some urllib3 version incompatibility? I recently updated urllib3 as well. Or maybe it's a Python version thing — I saw some discussion about URL parsing changes in newer Python releases.
+
+Is anyone else seeing this? It worked perfectly on the previous version.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-2a8b75a7 bash -c "cd /repo && pip install -e '.[socks]'"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-2a8b75a7 bash -c "cd /repo && python3 -m pytest tests/test_lowlevel.py::test_fragment_update_on_redirect tests/test_requests.py::TestRequests::test_fragment_maintained_on_redirect tests/test_utils.py::test_urldefragauth[http://u:p@example.com/path?a=1#test-http://example.com/path?a=1] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-2a8b75a7 bash -c "cd /repo && python3 -m pytest tests/test_lowlevel.py::test_fragment_update_on_redirect tests/test_requests.py::TestRequests::test_fragment_maintained_on_redirect tests/test_utils.py::test_urldefragauth[http://u:p@example.com/path?a=1#test-http://example.com/path?a=1] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-requests-url_fragment_normalization-api_contract-0aa7742b_claude-opus-4.6_nqm6tpzs/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
